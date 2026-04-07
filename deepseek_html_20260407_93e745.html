@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🔴 SISTEMA COMPROMETIDO 🔴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Causa sensação de perda de controle */
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #0a0000 0%, #000000 100%);
+            font-family: 'Courier New', 'VT323', 'Share Tech Mono', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            animation: bgPulse 0.8s infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { background: radial-gradient(circle at center, #1a0000 0%, #000000 100%); }
+            100% { background: radial-gradient(circle at center, #3a0000 0%, #0a000000 100%); }
+        }
+
+        /* Efeito de estática/glitch na tela inteira */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(255,0,0,0.05) 0px, rgba(255,0,0,0.05) 2px, transparent 2px, transparent 6px);
+            pointer-events: none;
+            z-index: 10;
+            animation: scanlines 0.2s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        /* Container do terror */
+        .horror-container {
+            position: relative;
+            z-index: 20;
+            max-width: 95vw;
+            width: 800px;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(8px);
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 50px rgba(255,0,0,0.8), inset 0 0 30px rgba(255,0,0,0.3);
+            border-radius: 20px;
+            animation: borderFlicker 0.15s infinite;
+            transform: rotate(0.5deg);
+        }
+
+        @keyframes borderFlicker {
+            0% { border-color: #ff0000; box-shadow: 0 0 40px red; }
+            25% { border-color: #ff4444; box-shadow: 0 0 60px #ff3333; }
+            50% { border-color: #aa0000; box-shadow: 0 0 25px #ff0000; }
+            75% { border-color: #ff1111; box-shadow: 0 0 55px #ff4444; }
+            100% { border-color: #ff0000; box-shadow: 0 0 45px red; }
+        }
+
+        /* MENSAGEM PRINCIPAL - enorme, agressiva */
+        .hacked-message {
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: #ff0000;
+            text-shadow: 6px 6px 0px #4a0000, 0 0 20px #ff0000, 0 0 30px #ff3300;
+            animation: glitchText 0.3s infinite alternate, textPulse 0.5s ease-in-out infinite;
+            margin: 0.5rem 0;
+            word-break: break-word;
+        }
+
+        @keyframes glitchText {
+            0% { transform: skew(0deg, 0deg); text-shadow: 4px 4px 0 #500; }
+            20% { transform: skew(2deg, 1deg); text-shadow: -2px -2px 0 #f00; }
+            40% { transform: skew(-2deg, -1deg); text-shadow: 3px -2px 0 #a00; }
+            60% { transform: skew(1deg, -1deg); text-shadow: -3px 3px 0 #f66; }
+            80% { transform: skew(-1deg, 2deg); text-shadow: 2px 4px 0 #600; }
+            100% { transform: skew(0deg, 0deg); text-shadow: 4px 4px 0 #800; }
+        }
+
+        @keyframes textPulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.85; text-shadow: 0 0 35px #ff0000; }
+            100% { opacity: 1; }
+        }
+
+        /* subtexto ameaçador */
+        .sub-message {
+            font-size: 1.6rem;
+            color: #ff8888;
+            background: #1f0000aa;
+            display: inline-block;
+            padding: 0.4rem 1.6rem;
+            margin: 1rem 0;
+            border-left: 5px solid #ff0000;
+            border-right: 5px solid #ff0000;
+            font-weight: bold;
+            letter-spacing: 3px;
+            backdrop-filter: blur(5px);
+            animation: flickerSub 1.2s infinite;
+        }
+
+        @keyframes flickerSub {
+            0%, 100% { opacity: 1; text-shadow: 0 0 2px red; }
+            50% { opacity: 0.7; text-shadow: 0 0 8px #ff6666; }
+        }
+
+        /* simulação de terminal invasivo */
+        .invasive-terminal {
+            background: #0a0505cc;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            border: 1px solid #ff3a3a;
+            box-shadow: inset 0 0 15px #ff000022, 0 0 10px red;
+        }
+
+        .line {
+            color: #ffaeae;
+            margin: 8px 0;
+            white-space: nowrap;
+            overflow-x: hidden;
+            animation: typing 0.1s steps(30);
+        }
+
+        .line span.prompt {
+            color: #ff5555;
+            font-weight: bold;
+        }
+
+        .danger {
+            color: #ff0000;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .blink-cursor {
+            display: inline-block;
+            width: 10px;
+            background: #ff0000;
+            animation: blink 1s step-end infinite;
+            margin-left: 5px;
+            height: 1.2rem;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Barra de progresso "hackeamento" */
+        .progress-bar-container {
+            margin: 1.5rem 0;
+            background: #1a0000;
+            border-radius: 30px;
+            padding: 3px;
+            border: 1px solid #ff4444;
+        }
+
+        .progress-fill {
+            width: 100%;
+            background: linear-gradient(90deg, #aa0000, #ff3333, #ff0000);
+            height: 28px;
+            border-radius: 30px;
+            text-align: center;
+            line-height: 28px;
+            color: white;
+            font-weight: bold;
+            font-family: monospace;
+            font-size: 0.9rem;
+            animation: fillGlow 0.8s infinite alternate;
+            box-shadow: 0 0 8px red;
+        }
+
+        @keyframes fillGlow {
+            0% { text-shadow: 0 0 0px white; background: #aa0000; }
+            100% { text-shadow: 0 0 6px #ffaaaa; background: #ff2a2a; }
+        }
+
+        /* contador de dados roubados */
+        .data-theft {
+            background: #210000;
+            padding: 12px;
+            border-radius: 16px;
+            margin: 1rem 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff9999;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border: 1px dashed #ff6666;
+        }
+
+        .theft-item {
+            background: black;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-family: monospace;
+        }
+
+        .theft-number {
+            color: #ff0000;
+            font-size: 1.4rem;
+            font-weight: 900;
+        }
+
+        /* efeito skull (emoji piscando) */
+        .skull {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 6px red);
+            animation: skullShake 0.4s infinite;
+            display: inline-block;
+        }
+
+        @keyframes skullShake {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            25% { transform: translate(2px, -2px) rotate(2deg); }
+            50% { transform: translate(-2px, 2px) rotate(-2deg); }
+            75% { transform: translate(1px, -1px) rotate(1deg); }
+            100% { transform: translate(0,0) rotate(0); }
+        }
+
+        /* botão fake "recuperar acesso" - só pra causar mais tensão */
+        .fake-button {
+            background: #3a0000;
+            border: 2px solid #ff0000;
+            color: #ffaaaa;
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: monospace;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            text-transform: uppercase;
+            width: 80%;
+            border-radius: 60px;
+            letter-spacing: 2px;
+        }
+
+        .fake-button:hover {
+            background: #5e0000;
+            color: white;
+            box-shadow: 0 0 15px red;
+            transform: scale(0.98);
+        }
+
+        .fake-button:active {
+            transform: scale(0.96);
+        }
+
+        /* aviso de trava de tela fake */
+        .lock-screen {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            background: #000000aa;
+            color: #ff5e5e;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-family: monospace;
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        /* não permitir selecionar nada, aumenta sensação de perda de controle */
+        body, .horror-container, .fake-button {
+            user-select: none;
+        }
+
+        @media (max-width: 650px) {
+            .hacked-message {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            .sub-message {
+                font-size: 1rem;
+            }
+            .invasive-terminal .line {
+                font-size: 0.7rem;
+                white-space: normal;
+            }
+            .data-theft {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="horror-container">
+    <!-- Crânio ameaçador -->
+    <div class="skull">💀☠️💀</div>
+
+    <!-- MENSAGEM PRINCIPAL: VOCÊ FOI HACKEADO -->
+    <div class="hacked-message">
+        VOCÊ FOI HACKEADO
+    </div>
+    
+    <div class="sub-message">
+        🔒 ACESSO NEGADO • SISTEMA SOB CONTROLE 🔒
+    </div>
+
+    <!-- Terminal com comandos invasivos reais (simulação) -->
+    <div class="invasive-terminal">
+        <div class="line"><span class="prompt">C:\\></span> <span style="color:#ff7777;">Injetando payload root...</span></div>
+        <div class="line"><span class="prompt">root@kali:~#</span> <span style="color:#ff8888;">rm -rf /home/usuario/* --force</span></div>
+        <div class="line"><span class="prompt">▶</span> Conexão estabelecida: <span class="danger">[192.168.1.XXX - SEGREDOS]</span></div>
+        <div class="line"><span class="prompt">⚠️</span> <span style="color:#ff5555;">BACKDOOR INSTALADO • ACESSO TOTAL REMOTO</span></div>
+        <div class="line"><span class="prompt">⚡</span> Desabilitando firewall... <span style="color:#ff0000;">[SUCESSO]</span></div>
+        <div class="line"><span class="prompt">💀</span> Dump de senhas: <span style="background:#300; padding:0 4px;">100% COMPLETO</span> <span class="blink-cursor"></span></div>
+    </div>
+
+    <!-- Barra de progresso (assustadora, indicando dano completo) -->
+    <div class="progress-bar-container">
+        <div class="progress-fill">🔥 SISTEMA 100% COMPROMETIDO 🔥</div>
+    </div>
+
+    <!-- Dados falsos de roubo -->
+    <div class="data-theft">
+        <div class="theft-item">📁 Arquivos criptografados: <span class="theft-number">2,847</span></div>
+        <div class="theft-item">🔑 Senhas capturadas: <span class="theft-number">143</span></div>
+        <div class="theft-item">💳 Dados bancários: <span class="theft-number">12</span></div>
+        <div class="theft-item">📸 Webcam snapshots: <span class="theft-number">6</span></div>
+    </div>
+
+    <!-- Mensagem de chantagem/medo -->
+    <div style="background:#2a0000; border-radius: 12px; padding: 12px; margin: 15px 0; border: 1px solid #ff3a3a;">
+        <p style="color:#ffaaaa; font-weight: bold; letter-spacing: 1px;">🚨 TODOS OS SEUS DADOS FORAM EXPORTADOS 🚨</p>
+        <p style="color:#ff6666; font-size: 0.85rem; margin-top: 5px;">Seu dispositivo está sob controle remoto. Nenhuma ação será capaz de reverter o dano.</p>
+        <p style="color:#ff0000; font-family: monospace; margin-top: 8px;">❌ NÃO TENTE DESLIGAR ❌</p>
+    </div>
+
+    <!-- Botão falso que gera mais medo (ao clicar, simula pânico, mas apenas exibe alerta dramático) -->
+    <button class="fake-button" id="panicButton">🔓 TENTAR RECUPERAR ACESSO 🔓</button>
+    <p style="color:#aa5555; font-size: 0.7rem; margin-top: 12px;">* Qualquer tentativa de recuperação será registrada e falhará *</p>
+
+    <!-- Crânio adicional e texto de aviso final -->
+    <div style="margin-top: 18px; display: flex; justify-content: center; gap: 10px;">
+        <span style="color:#ff6666;">⚠️</span> <span style="color:#bb8888; font-size:0.8rem;">RANSOMWARE ATIVO • BACKDOOR PERSISTENTE</span> <span style="color:#ff6666;">⚠️</span>
+    </div>
+</div>
+
+<div class="lock-screen">
+    🛡️ SEGURANÇA VIOLADA • IP LOGGED 🛡️
+</div>
+
+<script>
+    // Cria efeitos de medo: mais glitch no título, alertas inesperados e sons mentais (sem áudio real para não ser invasivo)
+    // Mas vamos adicionar mais terror visual e mudanças de texto ao longo do tempo.
+    
+    (function() {
+        // Elementos para causar medo progressivo
+        const hackedTitle = document.querySelector('.hacked-message');
+        const subMsg = document.querySelector('.sub-message');
+        const progressFill = document.querySelector('.progress-fill');
+        const terminalLines = document.querySelectorAll('.invasive-terminal .line');
+        const dataNumbers = document.querySelectorAll('.theft-number');
+        const panicBtn = document.getElementById('panicButton');
+        
+        // Função que atualiza números aleatórios simulando roubo em tempo real (piora a situação)
+        function updateTheftNumbers() {
+            const currentArchives = parseInt(dataNumbers[0]?.innerText.replace(/,/g, '')) || 2847;
+            const newArchives = currentArchives + Math.floor(Math.random() * 30);
+            dataNumbers[0].innerText = newArchives.toLocaleString();
+            
+            const currentPass = parseInt(dataNumbers[1]?.innerText) || 143;
+            const newPass = currentPass + Math.floor(Math.random() * 8);
+            dataNumbers[1].innerText = newPass;
+            
+            const currentBank = parseInt(dataNumbers[2]?.innerText) || 12;
+            const newBank = currentBank + Math.floor(Math.random() * 2);
+            dataNumbers[2].innerText = newBank;
+            
+            const currentSnap = parseInt(dataNumbers[3]?.innerText) || 6;
+            const newSnap = currentSnap + Math.floor(Math.random() * 3);
+            dataNumbers[3].innerText = newSnap;
+        }
+        
+        // Atualiza a cada 2.5 segundos causando sensação de que o ataque continua
+        let theftInterval = setInterval(updateTheftNumbers, 2800);
+        
+        // alterar texto do progress bar de forma intermitente
+        let progressTexts = [
+            "🔥 SISTEMA 100% COMPROMETIDO 🔥",
+            "💀 BACKDOOR ATIVO 💀",
+            "⚠️ TODOS OS ARQUIVOS CORROMPIDOS ⚠️",
+            "🔓 ACESSO ROOT CONCEDIDO A ATACANTE 🔓",
+            "💣 DADOS SENDO VENDIDOS NA DARK WEB 💣"
+        ];
+        let progressIndex = 0;
+        function changeProgressText() {
+            if (progressFill) {
+                progressIndex = (progressIndex + 1) % progressTexts.length;
+                progressFill.innerText = progressTexts[progressIndex];
+            }
+        }
+        let progressInterval = setInterval(changeProgressText, 1800);
+        
+        // Efeito de piscagem mais forte no título e no container: adicionar classes
+        function addGlitchIntensity() {
+            if (hackedTitle) {
+                hackedTitle.style.animation = 'glitchText 0.15s infinite alternate, textPulse 0.3s ease-in-out infinite';
+            }
+            const container = document.querySelector('.horror-container');
+            if (container) {
+                container.style.animation = 'borderFlicker 0.08s infinite';
+            }
+        }
+        // aumenta o caos após 3 segundos
+        setTimeout(addGlitchIntensity, 2000);
+        
+        // Adicionar novas linhas assustadoras no terminal a cada 5 segundos
+        const terminalContainer = document.querySelector('.invasive-terminal');
+        const scaryCommands = [
+            '<div class="line"><span class="prompt">💀</span> <span style="color:#ff5555;">Exfiltração de dados em andamento... [PACOTE 0xFE]</span></div>',
+            '<div class="line"><span class="prompt">🌐</span> Conexão com servidor remoto: <span style="color:#ff0000;">ESTÁVEL</span></div>',
+            '<div class="line"><span class="prompt">🔓</span> Chave de descriptografia: <span style="background:#3a0000;">NEGADA</span> • Resgate: 0.5 BTC</div>',
+            '<div class="line"><span class="prompt">⚠️</span> <span style="color:#ffa500;">Webcam ativada remotamente</span> ⚠️</div>',
+            '<div class="line"><span class="prompt">📡</span> Seu endereço IP: <span style="color:#ff7777;" id="fakeIp">192.168.0.10</span> • Geolocalização exposta</div>'
+        ];
+        let cmdIndex = 0;
+        function addScaryLine() {
+            if (terminalContainer) {
+                const newLine = document.createElement('div');
+                newLine.innerHTML = scaryCommands[cmdIndex % scaryCommands.length];
+                newLine.style.opacity = '0';
+                newLine.style.animation = 'fadeInLine 0.5s forwards';
+                terminalContainer.appendChild(newLine);
+                // rolar para o final
+                terminalContainer.scrollTop = terminalContainer.scrollHeight;
+                cmdIndex++;
+                // manter no máximo 12 linhas para não poluir muito, remover as primeiras
+                if (terminalContainer.children.length > 13) {
+                    terminalContainer.removeChild(terminalContainer.children[0]);
+                }
+            }
+        }
+        // adicionar estilo fade in
+        const style = document.createElement('style');
+        style.textContent = `@keyframes fadeInLine { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } } .invasive-terminal { max-height: 280px; overflow-y: auto; scroll-behavior: smooth; }`;
+        document.head.appendChild(style);
+        
+        let scaryInterval = setInterval(addScaryLine, 4300);
+        
+        // Botão de pânico: ao clicar, mais mensagens de medo e trava falsa
+        if (panicBtn) {
+            panicBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Desabilitar botão momentaneamente e mostrar alerta aterrorizante
+                panicBtn.innerText = '⚠️ ACESSO BLOQUEADO PERMANENTEMENTE ⚠️';
+                panicBtn.disabled = true;
+                panicBtn.style.background = '#1f0000';
+                panicBtn.style.cursor = 'not-allowed';
+                // Criar popup dramático falso (modal simulado)
+                const overlay = document.createElement('div');
+                overlay.style.position = 'fixed';
+                overlay.style.top = '0';
+                overlay.style.left = '0';
+                overlay.style.width = '100%';
+                overlay.style.height = '100%';
+                overlay.style.backgroundColor = 'rgba(0,0,0,0.95)';
+                overlay.style.zIndex = '9999';
+                overlay.style.display = 'flex';
+                overlay.style.alignItems = 'center';
+                overlay.style.justifyContent = 'center';
+                overlay.style.fontFamily = 'monospace';
+                overlay.style.backdropFilter = 'blur(10px)';
+                overlay.innerHTML = `<div style="background:#1a0101; border: 4px solid #ff0000; padding: 2rem; border-radius: 24px; text-align:center; max-width: 90%; animation: pulseRed 0.5s infinite;">
+                                        <div style="font-size: 4rem;">⛔🔴⛔</div>
+                                        <h1 style="color:#ff3333; font-size: 2rem; margin: 1rem 0;">ACESSO NEGADO PERMANENTEMENTE</h1>
+                                        <p style="color:#ffaaaa;">Tentativa de recuperação detectada! Seu sistema foi completamente bloqueado.<br> Todos os dados foram enviados para servidor externo.</p>
+                                        <p style="color:#ff8888; margin-top: 20px;">🔒 Entre em contato com o atacante via email: <span style="background:#2a0000;">hack@darkweb.onion</span></p>
+                                        <button id="forceCloseBtn" style="margin-top: 28px; background:#7a0000; border:none; padding: 10px 22px; color:white; font-weight:bold; border-radius:40px;">🔐 FECHAR (SEM EFEITO) 🔐</button>
+                                    </div>`;
+                document.body.appendChild(overlay);
+                const closeBtn = document.getElementById('forceCloseBtn');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function() {
+                        overlay.remove();
+                        // Após fechar, ainda deixa o botão desabilitado e mostra outro aviso
+                        const extraAlert = document.createElement('div');
+                        extraAlert.style.position = 'fixed';
+                        extraAlert.style.bottom = '30px';
+                        extraAlert.style.right = '20px';
+                        extraAlert.style.backgroundColor = '#8b0000';
+                        extraAlert.style.color = 'white';
+                        extraAlert.style.padding = '10px 18px';
+                        extraAlert.style.borderRadius = '12px';
+                        extraAlert.style.fontFamily = 'monospace';
+                        extraAlert.style.zIndex = '10000';
+                        extraAlert.style.fontWeight = 'bold';
+                        extraAlert.innerText = '⚠️ BACKDOOR REATIVADO • SISTEMA AINDA COMPROMETIDO ⚠️';
+                        document.body.appendChild(extraAlert);
+                        setTimeout(() => extraAlert.remove(), 4000);
+                    });
+                }
+                // também pisca a tela toda
+                document.body.style.animation = 'none';
+                setTimeout(() => { document.body.style.animation = ''; }, 100);
+            });
+        }
+        
+        // impedir qualquer tentativa de inspecionar ou clicar com botão direito (aumenta sensação de controle)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Impedir F12, Ctrl+Shift+I, Ctrl+U (básico para demonstração mais "realista")
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i')) || (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+                // mostrar mini aviso flutuante
+                const warn = document.createElement('div');
+                warn.innerText = '⚠️ FERRAMENTAS DE DESENVOLVEDOR BLOQUEADAS PELO RANSOMWARE ⚠️';
+                warn.style.position = 'fixed';
+                warn.style.top = '10px';
+                warn.style.left = '50%';
+                warn.style.transform = 'translateX(-50%)';
+                warn.style.backgroundColor = 'black';
+                warn.style.color = 'red';
+                warn.style.padding = '6px 12px';
+                warn.style.borderRadius = '20px';
+                warn.style.zIndex = '99999';
+                warn.style.fontFamily = 'monospace';
+                warn.style.border = '1px solid red';
+                document.body.appendChild(warn);
+                setTimeout(() => warn.remove(), 1800);
+                return false;
+            }
+        });
+        
+        // Texto piscante adicional: altera o subtítulo periodicamente
+        let subIndex = 0;
+        const subMessages = [
+            "🔒 ACESSO NEGADO • SISTEMA SOB CONTROLE 🔒",
+            "💀 BACKDOOR ATIVO • VOCÊ FOI RASTREADO 💀",
+            "📡 TRANSMITINDO DADOS PARA SERVIDOR EXTERNO 📡",
+            "🔑 TODAS AS SENHAS ROUBADAS 🔑",
+            "💣 RANSOMWARE INSTALADO • PAGUE O RESGATE 💣"
+        ];
+        setInterval(() => {
+            if (subMsg) {
+                subIndex = (subIndex + 1) % subMessages.length;
+                subMsg.innerText = subMessages[subIndex];
+            }
+        }, 2200);
+        
+        // deixar a barra de progresso com texto em loop
+        // garantir que não pare nunca
+        window.addEventListener('beforeunload', function(e) {
+            // Mensagem de medo ao tentar sair da página
+            e.preventDefault();
+            e.returnValue = 'Sua sessão foi comprometida. Dados ainda sendo extraídos. Deseja realmente sair?';
+            return 'Sua sessão foi comprometida. Dados ainda sendo extraídos. Deseja realmente sair?';
+        });
+        
+        // pequeno toque: alterar o título da aba para algo ameaçador
+        let originalTitle = document.title;
+        let titleInterval = setInterval(() => {
+            document.title = document.title === "🔴 SISTEMA COMPROMETIDO 🔴" ? "💀 HACKER CONTROL 💀" : "🔴 SISTEMA COMPROMETIDO 🔴";
+        }, 1500);
+        
+        // Para não sobrecarregar, mas manter efeitos por alguns segundos, a limpeza não será feita, pois é demonstração.
+        console.log("⚠️ PORTAL DE TERROR - EXEMPLO EDUCACIONAL: NENHUM DANO REAL ⚠️");
+        
+        // Adicionar um medidor de "tempo restante" falso
+        const timerDiv = document.createElement('div');
+        timerDiv.style.marginTop = '8px';
+        timerDiv.style.fontSize = '0.75rem';
+        timerDiv.style.color = '#ff6a6a';
+        timerDiv.style.fontFamily = 'monospace';
+        timerDiv.innerHTML = '⏱️ AUTO-DESTRUIÇÃO DOS SEUS ARQUIVOS EM: <span id="countdownSec">30</span>s';
+        document.querySelector('.horror-container').appendChild(timerDiv);
+        let countdown = 30;
+        const countdownSpan = document.getElementById('countdownSec');
+        let countdownInterval = setInterval(() => {
+            countdown--;
+            if (countdownSpan) countdownSpan.innerText = countdown;
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                if (countdownSpan) countdownSpan.innerText = "0 • PERDA TOTAL";
+            }
+        }, 1000);
+        
+    })();
+</script>
+</body>
+</html>
